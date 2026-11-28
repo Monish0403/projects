@@ -1,0 +1,68 @@
+In C, **Linked Lists**, **Stacks**, and **Queues** are **Abstract Data Types (ADTs)**—custom data structures built by combining `struct`, pointers, and dynamic memory allocation (`malloc` and `free`).
+
+## 1. Core Linear Data Structures in C
+
+### Linked List
+
+A chain of dynamically allocated **nodes** where each node stores a value and a pointer to the next node in memory. Unlike arrays, nodes do not need to sit next to each other in RAM, allowing the list to grow or shrink at runtime.
+
+```c
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+```
+
+* **Key operations:** Insert at head ($O(1)$), traverse/search ($O(n)$), delete a node ($O(1)$ once found).
+* **Variants:** Doubly Linked List (adds a `prev` pointer) and Circular Linked List (last node points back to `head`).
+
+### Stack (LIFO — Last-In, First-Out)
+
+Elements are added and removed only from the **top**. You can build a stack using a fixed-size array with a `top` index, or a linked list where `push` and `pop` happen at the `head`.
+
+```c
+struct Stack {
+    struct Node *top;
+};
+
+```
+
+* **Key operations:** `push` (add to top), `pop` (remove from top), `peek` (view top)—all $O(1)$.
+* **Common uses:** Function call stacks, undo/redo history, and syntax/expression parsing.
+
+### Queue (FIFO — First-In, First-Out)
+
+Elements are added at the **rear** and removed from the **front**. A linked-list queue tracks both `front` and `rear` pointers so both operations stay fast.
+
+```c
+struct Queue {
+    struct Node *front;
+    struct Node *rear;
+};
+
+```
+
+* **Key operations:** `enqueue` (add to rear) and `dequeue` (remove from front)—both $O(1)$.
+* **Common uses:** CPU task scheduling, print/network buffers, and Breadth-First Search (BFS).
+
+| Data Structure | Access Rule | Core Operations | Typical C Implementation |
+| --- | --- | --- | --- |
+| **Linked List** | Sequential via `next` pointers | Insert, Delete, Traverse | Self-referential `struct` + `malloc`/`free` |
+| **Stack** | LIFO (Last-In, First-Out) | `push`, `pop`, `peek` | Array + `top` index, or Linked List (`head`) |
+| **Queue** | FIFO (First-In, First-Out) | `enqueue`, `dequeue` | Circular Array, or Linked List (`front` & `rear`) |
+
+---
+
+## 2. Top Modern & Advanced Data Structure Topics in C
+
+Once you master linked lists, stacks, and queues, these are the most relevant real-world C data structure patterns used in modern systems programming:
+
+* **Intrusive Linked Lists:** Instead of wrapping data inside a `Node`, you embed the `next`/`prev` pointers directly inside your data `struct` (the standard pattern in the Linux kernel). This cuts down on `malloc` calls and improves cache locality.
+* **Lock-Free Ring Buffers (Queues):** Fixed-size circular queues using C11/C23 `<stdatomic.h>` for thread-safe communication between threads without slow mutex locks.
+* **Generic Type-Safe Containers:** Using C macros or C23's `typeof` to write reusable linked lists, stacks, and dynamic arrays that work with any data type instead of relying on unsafe `void*` pointers.
+* **Non-Linear Structures:** **Binary Search Trees (BSTs)**, **Heaps** (for priority queues), **Hash Tables** (for $O(1)$ key-value lookups), and **Graphs** (adjacency lists).
+
+---
+
+Use the interactive visualizer below to switch between a **Linked List**, **Stack**, and **Queue**, and step through **Insert** and **Remove** operations to see how pointers (`head`, `top`, `front`, `rear`, `next`) update in memory.
