@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to multiply two numbers using bitwise operations
+unsigned long long binaryMultiply(unsigned long long a, unsigned long long b) {
+    unsigned long long result = 0;
+
+    while (b > 0) {
+        // If the least significant bit of b is 1, add a to result
+        if (b & 1) {
+            result += a;
+        }
+        a <<= 1; // Shift a left by 1 (multiply by 2)
+        b >>= 1; // Shift b right by 1 (divide by 2)
+    }
+
+    return result;
+}
+
+// Function to print a number in binary format
+void printBinary(unsigned long long n) {
+    if (n == 0) {
+        printf("0");
+        return;
+    }
+
+    char bin[65];
+    int i = 0;
+
+    while (n > 0) {
+        bin[i++] = (n & 1) ? '1' : '0';
+        n >>= 1;
+    }
+
+    // Print bits in reverse order
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%c", bin[j]);
+    }
+}
+
+int main() {
+    char bin1[65], bin2[65];
+
+    printf("Enter first binary number: ");
+    scanf("%64s", bin1);
+
+    printf("Enter second binary number: ");
+    scanf("%64s", bin2);
+
+    // Convert binary strings to unsigned integers (base 2)
+    unsigned long long num1 = strtoull(bin1, NULL, 2);
+    unsigned long long num2 = strtoull(bin2, NULL, 2);
+
+    unsigned long long product = binaryMultiply(num1, num2);
+
+    printf("Product in binary: ");
+    printBinary(product);
+    printf("\nProduct in decimal: %llu\n", product);
+
+    return 0;
+}
