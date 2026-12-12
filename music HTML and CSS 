@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Playlist Management</title>
+
+    <style>
+        body {
+            background: #151525;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #252540;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #a78bfa;
+        }
+
+        input {
+            padding: 12px;
+            margin: 7px;
+            width: 80%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6d28d9;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #383854;
+            margin: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .active {
+            background: #6242a5;
+        }
+
+        .song-info {
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .delete {
+            background: #ef4444;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎵 Music Playlist</h1>
+    <p>Music Playlist Management System</p>
+
+    <h3>Add New Song</h3>
+
+    <input type="text" id="songName"
+           placeholder="Enter Song Name">
+
+    <input type="text" id="artistName"
+           placeholder="Enter Artist Name">
+
+    <input type="file" id="audioFile"
+           accept="audio/*">
+
+    <button onclick="addSong()">Add Song</button>
+
+    <h3>Now Playing</h3>
+
+    <h2 id="currentSong">No Song Selected</h2>
+    <p id="currentArtist">---</p>
+
+    <audio id="player" controls></audio>
+
+    <br>
+
+    <button onclick="previousSong()">⏮ Previous</button>
+    <button onclick="playSong()">▶ Play</button>
+    <button onclick="nextSong()">Next ⏭</button>
+
+    <h3>My Playlist</h3>
+
+    <input type="text" id="search"
+           placeholder="Search Songs"
+           oninput="displaySongs()">
+
+    <ul id="playlist"></ul>
+
+</div>
+
+<script>
+
+let songs = [];
+let current = -1;
+
+// Add Song
+function addSong() {
+
+    let name = document.getElementById("songName").value;
+    let artist = document.getElementById("artistName").value;
+    let file = document.getElementById("audioFile").files[0];
+
+    if (name.trim() === "" || artist.trim() === "") {
+        alert("Enter Song Name and Artist!");
+        return;
+    }
+
+    songs.push({
+        name: name,
+        artist: artist,
+        audio: file ? URL.createObjectURL(file) : ""
+    });
+
+    if (current === -1) {
+        current = 0;
+    }
+
+    document.getElementById("songName").value = "";
+    document.getElementById("artistName").value = "";
+    document.getElementById("audioFile").value = "";
+
+    displaySongs();
+}
+
+// Display Songs
+function displaySongs() {
+
+    let list = document.getElementById("playlist");
+    let search = document.getElementById("search").value.toLowerCase();
+
+    list.innerHTML = "";
+
+    songs.forEach((song, index) => {
+
+        if (!song.name.toLowerCase().includes(search) &&
+            !song.artist.toLowerCase().includes(search)) {
+            return;
+        }
+
+        let li = document.createElement("li");
+
+        if (index === current) {
+            li.classList.add("active");
+        }
+
+        let info = document.createElement("span");
+        info.className = "song-info";
+        info.textContent = song.name + " - " + song.artist;
+
+        let select = document.createElement("button");
+        select.textContent = "Select";
+        select.onclick = function() {
+            current = index;
+            updateCurrent();
+            displaySongs();
+        };
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "delete";
+        del.onclick = function() {
+            deleteSong(index);
+        };
+
+        li.append(info, select, del);
+        list.appendChild(li);
+    });
+}
+
+// Update Current Song
+function updateCurrent() {
+
+    if (current < 0 || current >= songs.length) {
+        document.getElementById("currentSong").textContent =
+            "No Song Selected";
+        document.getElementById("currentArtist").textContent = "---";
+        document.getElementById("player").src = "";
+        return;
+    }
+
+    let song = songs[current];
+
+    document.getElementById("currentSong").textContent = song.name;
+    document.getElementById("currentArtist").textContent = song.artist;
+
+    document.getElementById("player").src = song.audio || "";
+}
+
+// Play Song
+function playSong() {
+
+    if (current === -1) {
+        alert("Add a song first!");
+        return;
+    }
+
+    updateCurrent();
+
+    if (!songs[current].audio) {
+        alert("Upload an audio file for this song!");
+        return;
+    }
+
+    document.getElementById("player").play();
+}
+
+// Next Song
+function nextSong() {
+
+    if (current < 0 || current >= songs.length - 1) {
+        alert("No Next Song!");
+        return;
+    }
+
+    current++;
+    updateCurrent();
+    displaySongs();
+}
+
+// Previous Song
+function previousSong() {
+
+    if (current <= 0) {
+        alert("No Previous Song!");
+        return;
+    }
+
+    current--;
+    updateCurrent();
+    displaySongs();
+}
+
+// Delete Song
+function deleteSong(index) {
+
+    let player = document.getElementById("player");
+
+    player.pause();
+
+    songs.splice(index, 1);
+
+    if (songs.length === 0) {
+        current = -1;
+    }
+    else if (index === current) {
+        current = Math.min(index, songs.length - 1);
+    }
+    else if (index < current) {
+        current--;
+    }
+
+    updateCurrent();
+    displaySongs();
+}
+
+displaySongs();
+
+</script>
+
+</body>
+</html>
