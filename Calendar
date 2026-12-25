@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+// Function to determine if a year is a leap year
+int isLeapYear(int year) {
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+// Function to calculate the day of the week for January 1st of a given year
+// Returns 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+int getFirstDayOfYear(int year) {
+    int day;
+    int d = (year - 1) / 4;
+    int e = (year - 1) / 100;
+    int f = (year - 1) / 400;
+    day = (year + d - e + f) % 7;
+    return day;
+}
+
+int main() {
+    int year, month, day, daysInMonth, weekDay = 0, startingDay;
+
+    printf("Enter the desired year (e.g., 2026): ");
+    scanf("%d", &year);
+
+    char *months[] = {
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    };
+
+    int monthDays[] = {
+        31, 28, 31, 30, 31, 30,
+        31, 31, 30, 31, 30, 31
+    };
+
+    // Adjust February for leap years
+    if (isLeapYear(year)) {
+        monthDays[1] = 29;
+    }
+
+    // Get the starting weekday for January 1st
+    startingDay = getFirstDayOfYear(year);
+
+    // Loop through all 12 months
+    for (month = 0; month < 12; month++) {
+        daysInMonth = monthDays[month];
+
+        printf("\n\n  ------------ %s %d ------------\n", months[month], year);
+        printf("  Sun  Mon  Tue  Wed  Thu  Fri  Sat\n");
+
+        // Print leading spaces before the 1st day of the month
+        for (weekDay = 0; weekDay < startingDay; weekDay++) {
+            printf("     ");
+        }
+
+        // Print all days of the month
+        for (day = 1; day <= daysInMonth; day++) {
+            printf("%5d", day);
+
+            // Start a new line after Saturday
+            if (++weekDay > 6) {
+                printf("\n");
+                weekDay = 0;
+            }
+        }
+
+        // Carry over the weekday for the next month
+        startingDay = weekDay;
+    }
+
+    printf("\n");
+    return 0;
+}
