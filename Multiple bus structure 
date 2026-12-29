@@ -1,0 +1,12 @@
+Circuit design is complex.
+Requires more control signals.
+More wiring is required.
+8. Difference Between Single Bus and Multiple Bus
+Single Bus Multiple Bus
+Uses one bus. Uses multiple buses.
+Data transfer is slower. Data transfer is faster.
+Simple hardware. Complex hardware.
+Low cost. High cost.
+Limited data transfer. Supports multiple data transfers.
+Conclusion
+Multiple Bus Structure is an important CPU organization technique. It uses three buses to transfer two input values to the ALU and return the result to a register. It improves the speed and overall performance of the computer.
