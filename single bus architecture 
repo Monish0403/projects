@@ -1,0 +1,19 @@
+Step-by-step explanation:
+Transfer the contents of R2 to temporary register Y through the bus.
+Transfer the contents of R3 through the bus to the ALU.
+The ALU performs addition of Y and R3.
+The result is stored in temporary register Z.
+Transfer the result from Z through the bus.
+Store the final result in R1.
+6. Advantages
+Simple hardware design.
+Low implementation cost.
+Requires less wiring.
+Easy to control.
+Simple construction.
+7. Disadvantages
+Data transfer is slower.
+Only one transfer can happen at a time.
+Bus congestion may occur.
+CPU execution time increases.
+Not suitable for high-speed operations.
