@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+// Function to add an element to the queue
+void enqueue(int vertex) {
+    if (rear == MAX - 1) {
+        printf("Queue Overflow\n");
+    } else {
+        if (front == -1) {
+            front = 0;
+        }
+        rear++;
+        queue[rear] = vertex;
+    }
+}
+
+// Function to remove an element from the queue
+int dequeue() {
+    if (front == -1 || front > rear) {
+        return -1;
+    }
+    int vertex = queue[front];
+    front++;
+    return vertex;
+}
+
+// Function to check if the queue is empty
+int isEmpty() {
+    return (front == -1 || front > rear);
+}
+
+// BFS function
+void bfs(int adj[MAX][MAX], int n, int startVertex) {
+    int visited[MAX] = {0}; // Initialize all vertices as unvisited
+
+    visited[startVertex] = 1;
+    enqueue(startVertex);
+
+    printf("BFS Traversal starting from vertex %d: ", startVertex);
+
+    while (!isEmpty()) {
+        int currentVertex = dequeue();
+        printf("%d ", currentVertex);
+
+        // Explore all adjacent vertices
+        for (int i = 0; i < n; i++) {
+            if (adj[currentVertex][i] == 1 && !visited[i]) {
+                visited[i] = 1;
+                enqueue(i);
+            }
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int n, adj[MAX][MAX], startVertex;
+
+    printf("Enter the number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the adjacency matrix (%dx%d):\n", n, n);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &adj[i][j]);
+        }
+    }
+
+    printf("Enter the starting vertex (0 to %d): ", n - 1);
+    scanf("%d", &startVertex);
+
+    bfs(adj, n, startVertex);
+
+    return 0;
+}
